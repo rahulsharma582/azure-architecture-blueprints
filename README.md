@@ -36,11 +36,14 @@ flowchart TD
 .
 ├── docs/
 │   ├── strategy-decision-matrix.md
-│   └── wave-planning-template.md
+│   ├── wave-planning-template.md
+│   ├── pre-migration-checklist.md
+│   └── post-migration-validation.md
 ├── runbooks/
 │   └── cutover-runbook.md
 ├── scripts/
 │   └── endpoint-check.ps1
+├── LICENSE
 └── README.md
 ```
 
