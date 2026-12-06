@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory)]
     [uri[]]$Uri,
+
     [ValidateRange(1, 120)]
     [int]$TimeoutSeconds = 5
 )
@@ -20,16 +21,34 @@ foreach ($Target in $Uri) {
         $Target.Port
     }
 
+    $Client = [System.Net.Sockets.TcpClient]::new()
     try {
-        $Result = Test-NetConnection -ComputerName $Target.DnsSafeHost -Port $Port -InformationLevel Quiet -WarningAction SilentlyContinue
+        $Async = $Client.BeginConnect($Target.DnsSafeHost, $Port, $null, $null)
+        $Connected = $Async.AsyncWaitHandle.WaitOne([TimeSpan]::FromSeconds($TimeoutSeconds))
+        if ($Connected -and $Client.Connected) {
+            $Client.EndConnect($Async)
+            $Reachable = $true
+        } else {
+            $Reachable = $false
+        }
+
         [pscustomobject]@{
             Uri       = $Target.AbsoluteUri
             Host      = $Target.DnsSafeHost
             Port      = $Port
-            Reachable = [bool]$Result
+            Reachable = $Reachable
         }
     }
     catch {
-        Write-Warning "Connectivity check failed for $($Target.AbsoluteUri): $($_.Exception.Message)"
+        [pscustomobject]@{
+            Uri       = $Target.AbsoluteUri
+            Host      = $Target.DnsSafeHost
+            Port      = $Port
+            Reachable = $false
+            Error     = $_.Exception.Message
+        }
+    }
+    finally {
+        $Client.Dispose()
     }
 }
