@@ -1,24 +1,36 @@
-# Azure Migration & Architecture Blueprints
+<div align="center">
 
-![Azure](https://img.shields.io/badge/Azure-migration-0078D4?logo=microsoftazure) ![Docs](https://img.shields.io/badge/architecture-runbooks-6A5ACD)
+<img src="https://capsule-render.vercel.app/api?type=rounded&height=150&color=0:052E16,50:0F766E,100:38BDF8&text=AZURE%20ARCHITECTURE%20BLUEPRINTS&fontColor=FFFFFF&fontSize=31&animation=twinkling" width="100%" alt="Azure Architecture Blueprints"/>
 
-A migration planning framework covering discovery, dependency mapping, migration strategy selection, wave planning, cutover, validation and rollback. This documents reusable methods and does not claim a completed customer migration.
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Architecture](https://img.shields.io/badge/Architecture-0F766E?style=for-the-badge)
+![Runbooks](https://img.shields.io/badge/Migration_Runbooks-16A34A?style=for-the-badge)
 
-## Migration lifecycle
+**Plan cloud migration with clear decisions, controlled cutovers and rollback readiness.**
+
+</div>
+
+## 🎯 Project Overview
+
+A reusable migration planning toolkit covering discovery, dependency mapping, strategy selection, migration waves, cutover, validation and operational handover.
+
+This is a blueprint and runbook collection. It does not represent a completed customer migration or guarantee a specific RTO/RPO.
+
+## 🗺️ Migration Lifecycle
 
 ```mermaid
 flowchart TD
   DISC[Discover workloads] --> ASSESS[Assess dependencies and risks]
-  ASSESS --> STRAT[Choose migration strategy]
+  ASSESS --> STRAT[Select migration strategy]
   STRAT --> WAVE[Build migration waves]
-  WAVE --> PRE[Pre-migration readiness]
-  PRE --> CUT[Cutover window]
-  CUT --> VALID[Technical and business validation]
-  VALID -->|Pass| HYPER[Hypercare and handover]
-  VALID -->|Fail| ROLL[Rollback plan]
+  WAVE --> READY[Pre-migration readiness]
+  READY --> CUT[Approved cutover]
+  CUT --> TEST[Technical and business validation]
+  TEST -->|Pass| HYPER[Hypercare and handover]
+  TEST -->|Fail| ROLL[Rollback and restore]
 ```
 
-## Suggested structure
+## 📁 Repository Structure
 
 ```text
 .
@@ -32,13 +44,35 @@ flowchart TD
 └── README.md
 ```
 
-## Workflow
+## 🧭 Included Assets
 
-1. Discover application owners, dependencies, data flows and service criticality.
-2. Select a migration strategy per workload and document the rationale.
-3. Group workloads into dependency-aware waves.
-4. Confirm RTO/RPO, maintenance window, backup and rollback criteria.
-5. Execute cutover with technical and business validation.
-6. Complete hypercare, operational handover and lessons learned.
+| Asset | Purpose |
+|---|---|
+| [Strategy Decision Matrix](docs/strategy-decision-matrix.md) | Compare rehost, replatform, refactor, retire and retain |
+| [Wave Planning Template](docs/wave-planning-template.md) | Group workloads by dependency and readiness |
+| [Cutover Runbook](runbooks/cutover-runbook.md) | Go/no-go, execution, validation and rollback |
+| [Endpoint Check](scripts/endpoint-check.ps1) | Basic TCP reachability validation for HTTP(S) endpoints |
 
-Review the decision matrix, copy the wave template for each workload group, and complete the cutover runbook before execution.
+## ⚡ Quick Start
+
+Review the strategy matrix, copy the wave template for each workload group, and complete the runbook with named owners, approved change windows, backup evidence, RTO/RPO and measurable rollback triggers.
+
+Run the endpoint helper from PowerShell:
+
+```powershell
+./scripts/endpoint-check.ps1 -Uri https://example.com,https://management.azure.com
+```
+
+## ✅ Governance Checklist
+
+- [ ] Application owner and technical owner identified
+- [ ] Dependency map and data flows reviewed
+- [ ] Network, identity and security readiness confirmed
+- [ ] Backup and restore evidence available
+- [ ] RTO/RPO and outage tolerance approved by service owner
+- [ ] Go/no-go authority and rollback trigger agreed
+- [ ] Monitoring and hypercare ownership assigned
+
+## 📌 Maintainer
+
+[rahulsharma582](https://github.com/rahulsharma582) · Azure Architecture · Migration Planning · Operations
